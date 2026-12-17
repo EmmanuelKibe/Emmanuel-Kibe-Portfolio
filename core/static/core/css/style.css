@@ -49,3 +49,14 @@ blockquote{margin-top:2rem;font:500 1.35rem/1.4 'Bricolage Grotesque',sans-serif
  article,.cols{grid-template-columns:1fr;gap:1.5rem}article:nth-of-type(even) .shot{order:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Centred hero with a faint request-flow drawing */
+#home{position:relative;isolation:isolate;min-height:calc(100svh - 4.25rem);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 0}
+#home .actions{justify-content:center}
+h1{font-size:clamp(3rem,8vw,6.5rem)}
+.hi{display:block;font-size:.4em;color:var(--mute);margin-bottom:.4em}
+.flow{position:absolute;z-index:-1;top:0;bottom:0;left:50%;translate:-50% 0;width:100vw;height:100%;fill:none;stroke:var(--line);stroke-width:1.5;pointer-events:none}
+.flow text{fill:var(--mute);stroke:none;font:14px ui-monospace,monospace;text-anchor:middle;opacity:.7}
+#home>.flow{animation-name:fade}@keyframes fade{from{opacity:0}}
+body{overflow-x:clip}
+@media(max-width:1100px){.flow{display:none}}
